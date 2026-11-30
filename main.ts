@@ -20,5 +20,13 @@ const OUTPUT_DIR = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const ENTRY =
   '★☆☆☆☆ Food: one can, twice. Bed: a snoring man. Staff: opens the door after the third ask. Would not recommend, would return for the sunny spot.';
 
+// Gate: the bounty accepts 1-159 chars. Fail fast instead of silently
+// writing an entry the grader would reject outright — a future tweak to
+// ENTRY that drifts past the limit must break loudly here, not at grade time.
+const MAX_CHARS = 159;
+if (ENTRY.length < 1 || ENTRY.length > MAX_CHARS) {
+  throw new Error(`entry must be 1-${MAX_CHARS} chars, got ${ENTRY.length}`);
+}
+
 mkdirSync(OUTPUT_DIR, { recursive: true });
 writeFileSync(join(OUTPUT_DIR, 'entry.txt'), ENTRY, 'utf8');
